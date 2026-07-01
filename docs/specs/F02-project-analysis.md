@@ -16,21 +16,21 @@ A skill na Fase 1 (produz o resumo `PHASE 1: PROJECT ANALYSIS`).
 
 ### Cenário 1: Projeto Python/Flask
 
-**Given** um projeto com `requirements.txt` e `import flask`
-**When** a Fase 1 roda
-**Then** detecta linguagem Python, framework Flask (+versão se houver pin) e imprime o resumo da stack.
+- **Given** um projeto com `requirements.txt` e `import flask`
+- **When** a Fase 1 roda
+- **Then** detecta linguagem Python, framework Flask (+versão se houver pin) e imprime o resumo da stack.
 
 ### Cenário 2: Projeto Node/Express
 
-**Given** um projeto com `package.json` contendo `express`
-**When** a Fase 1 roda
-**Then** detecta JavaScript/Node.js + Express e o banco (ex.: `sqlite3`/`pg`/`mongoose`).
+- **Given** um projeto com `package.json` contendo `express`
+- **When** a Fase 1 roda
+- **Then** detecta JavaScript/Node.js + Express e o banco (ex.: `sqlite3`/`pg`/`mongoose`).
 
 ### Cenário 3: Arquitetura parcial vs monolito
 
-**Given** um projeto com pastas `models/`, `routes/`, `services/`
-**When** a Fase 1 mapeia a arquitetura
-**Then** classifica como "parcialmente organizado" e aponta onde as fronteiras vazam (ex.: negócio nas rotas).
+- **Given** um projeto com pastas `models/`, `routes/`, `services/`
+- **When** a Fase 1 mapeia a arquitetura
+- **Then** classifica como "parcialmente organizado" e aponta onde as fronteiras vazam (ex.: negócio nas rotas).
 
 ## Critérios de Aceite
 

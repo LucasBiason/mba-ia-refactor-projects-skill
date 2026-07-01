@@ -17,27 +17,27 @@ A própria skill na Fase 2 (consulta o catálogo para gerar findings) e o desenv
 
 ### Cenário 1: Credencial hardcoded vira CRITICAL
 
-**Given** um arquivo com `SECRET_KEY = "..."` literal (ou senha/chave em código)
-**When** a Fase 2 cruza o código contra o catálogo
-**Then** o achado é classificado como `AP-01` / CRITICAL, com `arquivo:linha` e a recomendação de mover para config + env.
+- **Given** um arquivo com `SECRET_KEY = "..."` literal (ou senha/chave em código)
+- **When** a Fase 2 cruza o código contra o catálogo
+- **Then** o achado é classificado como `AP-01` / CRITICAL, com `arquivo:linha` e a recomendação de mover para config + env.
 
 ### Cenário 2: API deprecated é detectada
 
-**Given** uso de `Model.query.get(pk)` (removido na SQLAlchemy 2.x)
-**When** o catálogo é aplicado
-**Then** é sinalizado `AP-09` (Deprecated API) / MEDIUM, recomendando o equivalente moderno (`db.session.get`).
+- **Given** uso de `Model.query.get(pk)` (removido na SQLAlchemy 2.x)
+- **When** o catálogo é aplicado
+- **Then** é sinalizado `AP-09` (Deprecated API) / MEDIUM, recomendando o equivalente moderno (`db.session.get`).
 
 ### Cenário 3: Cobertura de severidades
 
-**Given** um projeto com problemas variados
-**When** o catálogo é consultado
-**Then** há anti-patterns disponíveis em **todos os níveis** (CRITICAL, HIGH, MEDIUM, LOW) para classificar cada achado.
+- **Given** um projeto com problemas variados
+- **When** o catálogo é consultado
+- **Then** há anti-patterns disponíveis em **todos os níveis** (CRITICAL, HIGH, MEDIUM, LOW) para classificar cada achado.
 
 ### Cenário 4: Code smell de manutenibilidade (Fowler)
 
-**Given** a mesma lógica de validação duplicada em vários handlers
-**When** o catálogo é aplicado
-**Then** é sinalizado `AP-19` (Duplicated Code) / MEDIUM, com a recomendação de extrair a função e reutilizar.
+- **Given** a mesma lógica de validação duplicada em vários handlers
+- **When** o catálogo é aplicado
+- **Then** é sinalizado `AP-19` (Duplicated Code) / MEDIUM, com a recomendação de extrair a função e reutilizar.
 
 ## Critérios de Aceite
 

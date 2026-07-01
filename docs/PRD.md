@@ -145,7 +145,7 @@ Detalhe de cada feature (cenários Given/When/Then + critérios de aceite) em [d
 | Fase 2 inclui ≥ 1 CRITICAL ou HIGH             | N/A      | 3/3 projetos     | Sumário por severidade do relatório        |
 | Fase 2 pausa para confirmação                  | N/A      | 3/3 projetos     | Presença do gate `[y/n]`                   |
 | Fase 3 deixa a aplicação funcionando           | N/A      | 3/3 projetos     | `run-e2e.sh`: boot + endpoints respondendo |
-| Catálogo de anti-patterns                      | 0        | ≥ 8 (entrega 18) | Contagem em `02-antipattern-catalog.md`    |
+| Catálogo de anti-patterns                      | 0        | ≥ 8 (entrega 26) | Contagem em `02-antipattern-catalog.md`    |
 | Playbook de transformações                     | 0        | ≥ 8 (entrega 12) | Contagem em `05-refactor-playbook.md`      |
 
 ---
@@ -264,4 +264,3 @@ flowchart TD
 - [README do produto](../README.md)
 
 ---
-

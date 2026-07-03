@@ -98,4 +98,24 @@ Depois: models/ (repositórios) + services/CheckoutService + controllers/ + rout
 + data = UserSchema().load(request.get_json())            # 400 se inválido
 ```
 
+## Prova de preservação e risco (obrigatório por transformação)
+
+Toda transformação deve **preservar o comportamento observável**. Antes de dar a Fase 3 por concluída,
+confirme cada uma com uma prova concreta (o endpoint/efeito que continua igual) e vigie o risco:
+
+| T    | Prova de que não quebrou                                            | Risco a vigiar                                      |
+| ---- | ------------------------------------------------------------------- | --------------------------------------------------- |
+| T-01 | app sobe lendo o segredo do env; endpoint que o usa responde        | `.env` ausente → boot falha; garanta `.env.example` |
+| T-02 | mesma busca retorna o mesmo registro; input com aspa/`;` não injeta | placeholder do driver certo (`?`/`%s`/`$1`)         |
+| T-03 | login com senha correta passa; senha errada falha                   | migração de hashes antigos; login legado            |
+| T-04 | todos os endpoints do God Object seguem respondendo                 | perder rota na fatia; teste rota a rota             |
+| T-05 | rota protegida sem token → 401; com token → 200                     | quebrar acesso legítimo; cobrir os dois casos       |
+| T-06 | mesmo payload de checkout gera o mesmo efeito                       | efeito colateral perdido (e-mail, auditoria)        |
+| T-07 | listagem devolve os mesmos itens; nº de queries cai                 | eager loading mudando ordem/duplicando linhas       |
+| T-08 | mesmo objeto retornado pela API moderna                             | semântica sutil (`get` vs `first`)                  |
+| T-09 | valor correto entre requests concorrentes                           | corrida ao remover o global; teste concorrência     |
+| T-10 | erro conhecido vira status certo (400/404)                          | mascarar exceção que era propagada de propósito     |
+| T-11 | payload válido passa; inválido → 400                                | schema estrito demais rejeitando caso legítimo      |
+| T-12 | igual a T-11 na fronteira do endpoint                               | duplicar validação já feita no serviço              |
+
 > Mínimo de 8 transformações; acima há 12, cada uma rastreável a um AP-NN e a uma camada MVC.

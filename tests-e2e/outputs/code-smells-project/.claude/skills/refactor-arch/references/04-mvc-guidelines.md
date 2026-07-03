@@ -26,6 +26,20 @@ src/ (ou raiz do projeto)
 └── app entry      # composition root (app.py / index.js)
 ```
 
+## Estrutura idiomática por framework
+
+O layout acima é o alvo lógico; **materialize-o na convenção do framework detectado**, não force um
+esqueleto genérico:
+
+- **Flask:** app factory (`create_app()`) + **blueprints** por domínio (rotas); extensões (`db`, `jwt`)
+  em módulo próprio com `init_app`; repositórios/serviços em pacotes; erros via `@app.errorhandler`.
+- **FastAPI:** **`APIRouter`** por domínio; regra via **injeção de dependência** (`Depends`); schemas
+  Pydantic na fronteira; `services/` sem HTTP; `main.py` só monta o app e inclui os routers.
+- **Express/Node:** **`express.Router()`** por domínio + `middlewares/` (auth, error handler no fim da
+  cadeia); `controllers/` finos; `services/` e `repositories/` puros; injeção via container/factory.
+- **Django:** já opinado (apps, `models.py`, `views.py`); mover regra para `services.py`/managers,
+  serialização para serializers (DRF), mantendo as views finas.
+
 ## SOLID aplicado
 
 - **SRP:** cada camada/arquivo tem uma única responsabilidade.

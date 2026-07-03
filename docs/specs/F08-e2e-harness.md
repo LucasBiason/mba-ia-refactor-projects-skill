@@ -1,4 +1,4 @@
-# Spec — F08: Harness E2E (`tests-e2e/run-e2e.sh`)
+# Spec — F08: Harness E2E (`tests-e2e/run_e2e.py`)
 
 **Feature:** F08 · **provides:** inputs/outputs + validação boot/endpoints · **consumes:** F07
 
@@ -17,13 +17,13 @@ Quem valida a refatoração (dev/avaliador) e o processo de execução (F09).
 ### Cenário 1: Preparar os outputs
 
 - **Given** os 3 projetos pristinos em `tests-e2e/inputs/`
-- **When** rodo `bash tests-e2e/run-e2e.sh --reset`
+- **When** rodo `python tests-e2e/run_e2e.py --reset`
 - **Then** `tests-e2e/outputs/` é recriado a partir dos inputs e a skill é instalada em cada projeto.
 
 ### Cenário 2: Validar boot + endpoints
 
 - **Given** os projetos refatorados em `outputs/`
-- **When** rodo `bash tests-e2e/run-e2e.sh`
+- **When** rodo `python tests-e2e/run_e2e.py`
 - **Then** cada app é iniciada, um endpoint é chamado via `curl`, e o resultado é PASS/FAIL por projeto.
 
 ### Cenário 3: Falha derruba o harness

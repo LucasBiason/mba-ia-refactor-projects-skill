@@ -5,7 +5,7 @@ Uma Skill (Claude Code / Gemini CLI) que **analisa, audita e refatora** um proje
 auditoria por severidade (com `arquivo:linha`) e reestrutura o código validando que a aplicação continua
 funcionando.
 
-- **Fonte única** da skill: [`skill/refactor-arch/`](skill/refactor-arch/) (SKILL.md + 5 referências). Instalável via [`install-skill.sh`](install-skill.sh).
+- **Fonte única** da skill: [`skill/refactor-arch/`](skill/refactor-arch/) — `SKILL.md` (orquestrador) + 5 referências + `SECURITY.md` (postura OWASP) + `README.md` (como funciona). Instalável via [`install-skill.sh`](install-skill.sh).
 - **Projetos-amostra** (insumos): [`tests-e2e/inputs/`](tests-e2e/inputs/) — 2 Python/Flask + 1 Node/Express.
 - **Resultado** (refatorado): `tests-e2e/outputs/`. **Relatórios:** `reports/`. **Docs:** [`docs/`](docs/).
 
@@ -49,11 +49,14 @@ Auditoria manual dos 3 projetos antes de construir a skill (detalhe por finding 
 
 **Estrutura.** `SKILL.md` curto (orquestrador) + 5 referências enxutas, carregadas sob demanda
 (progressive disclosure): `01-project-analysis`, `02-antipattern-catalog`, `03-report-template`,
-`04-mvc-guidelines`, `05-refactor-playbook`. Visão geral em [docs/PRD.md](docs/PRD.md); spec por feature em [docs/specs/](docs/specs/).
+`04-mvc-guidelines`, `05-refactor-playbook`. Acompanham `README.md` (como a skill funciona, com diagramas)
+e `SECURITY.md` (postura de segurança). Visão geral em [docs/PRD.md](docs/PRD.md); spec por feature em [docs/specs/](docs/specs/).
 
-**Catálogo de anti-patterns.** 18 anti-patterns (`AP-01`..`AP-18`), severidades distribuídas e **sinais de
-detecção acionáveis** (não "código ruim"), derivados da análise real dos 3 inputs — inclui **APIs
-deprecated** (AP-09). O playbook traz 12 transformações antes/depois, cada uma rastreável a um `AP-NN` e a uma camada MVC.
+**Catálogo de anti-patterns.** 26 anti-patterns (`AP-01`..`AP-26`), severidades distribuídas e **sinais de
+detecção acionáveis** (não "código ruim"): `AP-01`..`AP-18` derivados da análise real dos 3 inputs (com
+**tag CWE** nos de segurança e detecção de **APIs deprecated**, AP-09) e `AP-19`..`AP-26` code smells
+clássicos de Fowler. O playbook traz 12 transformações antes/depois, cada uma rastreável a um `AP-NN`, a
+uma camada MVC e a uma prova de preservação de comportamento.
 
 **Agnosticismo.** Heurísticas, catálogo e guidelines não assumem linguagem; provados em Python/Flask e
 Node/Express. A skill é fonte única instalada nos projetos pelo `install-skill.sh` — se só funcionasse em um, estaria acoplada.
@@ -61,6 +64,11 @@ Node/Express. A skill é fonte única instalada nos projetos pelo `install-skill
 **Claude + Gemini.** O mesmo `SKILL.md` (frontmatter `name`/`description`) serve para o Claude Code
 (`.claude/skills/`) e para o **Agent Skills nativo do Gemini CLI** (`.gemini/skills/`). No Gemini, o
 instalador também cria `commands/refactor-arch.toml` para o gatilho explícito `/refactor-arch`.
+
+**Segurança (OWASP).** A skill foi auditada contra o **OWASP Agentic Skills Top 10 (v0.5)** — ver
+[`skill/refactor-arch/SECURITY.md`](skill/refactor-arch/SECURITY.md). Postura de **least privilege**
+(`risk_tier` L2, zero dependências, escrita restrita ao projeto-alvo, sem rede/execução externa), com os
+limites reafirmados como instrução no `SKILL.md` para o agente obedecer em execução.
 
 **Desafios.** (1) Validação real — a Fase 3 exige subir a app e bater endpoints, não declarar "funciona";
 o harness `run_e2e.py` é a fonte de verdade. (2) Projeto parcialmente organizado (task-manager-api) — a

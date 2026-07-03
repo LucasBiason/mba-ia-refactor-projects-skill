@@ -123,16 +123,17 @@ Detalhe de cada feature (cenários Given/When/Then + critérios de aceite) em [d
 
 ## 5. Requisitos Não Funcionais
 
-| ID      | Categoria        | Prioridade | Descrição                                                                                  |
-| ------- | ---------------- | ---------- | ------------------------------------------------------------------------------------------ |
-| NFR-001 | Agnosticismo     | MUST       | Funciona em Python/Flask e Node.js/Express com as mesmas referências                       |
-| NFR-002 | Manutenibilidade | MUST       | Arquivos de referência enxutos (carga sob demanda; não pesar a janela de contexto)         |
-| NFR-003 | Portabilidade    | MUST       | Mesma fonte instalável em Claude Code (`.claude/skills/`) e Gemini CLI (`.gemini/skills/`) |
-| NFR-004 | Confiabilidade   | MUST       | Instalador idempotente (rodar 2× não quebra)                                               |
-| NFR-005 | Segurança        | MUST       | Gate humano obrigatório na Fase 2 antes de qualquer modificação                            |
-| NFR-006 | Verificabilidade | MUST       | Sucesso só após execução real (boot + endpoints), nunca declarado                          |
-| NFR-007 | Compatibilidade  | MUST       | Refatoração preserva o comportamento observável dos endpoints                              |
-| NFR-008 | Usabilidade      | SHOULD     | Documentação em pt-BR; sinais de detecção concretos (`arquivo:linha`)                      |
+| ID      | Categoria         | Prioridade | Descrição                                                                                                                                                           |
+| ------- | ----------------- | ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| NFR-001 | Agnosticismo      | MUST       | Funciona em Python/Flask e Node.js/Express com as mesmas referências                                                                                                |
+| NFR-002 | Manutenibilidade  | MUST       | Arquivos de referência enxutos (carga sob demanda; não pesar a janela de contexto)                                                                                  |
+| NFR-003 | Portabilidade     | MUST       | Mesma fonte instalável em Claude Code (`.claude/skills/`) e Gemini CLI (`.gemini/skills/`)                                                                          |
+| NFR-004 | Confiabilidade    | MUST       | Instalador idempotente (rodar 2× não quebra)                                                                                                                        |
+| NFR-005 | Segurança         | MUST       | Gate humano obrigatório na Fase 2 antes de qualquer modificação                                                                                                     |
+| NFR-006 | Verificabilidade  | MUST       | Sucesso só após execução real (boot + endpoints), nunca declarado                                                                                                   |
+| NFR-007 | Compatibilidade   | MUST       | Refatoração preserva o comportamento observável dos endpoints                                                                                                       |
+| NFR-008 | Usabilidade       | SHOULD     | Documentação em pt-BR; sinais de detecção concretos (`arquivo:linha`)                                                                                               |
+| NFR-009 | Segurança (OWASP) | MUST       | Least privilege alinhado ao OWASP Agentic Skills Top 10: escrita restrita ao alvo, sem rede/execução externa, `risk_tier` L2. Ver `skill/refactor-arch/SECURITY.md` |
 
 ---
 
@@ -144,7 +145,7 @@ Detalhe de cada feature (cenários Given/When/Then + critérios de aceite) em [d
 | Fase 2 produz ≥ 5 findings com `arquivo:linha` | N/A      | 3/3 projetos     | Contagem no relatório `reports/`           |
 | Fase 2 inclui ≥ 1 CRITICAL ou HIGH             | N/A      | 3/3 projetos     | Sumário por severidade do relatório        |
 | Fase 2 pausa para confirmação                  | N/A      | 3/3 projetos     | Presença do gate `[y/n]`                   |
-| Fase 3 deixa a aplicação funcionando           | N/A      | 3/3 projetos     | `run-e2e.sh`: boot + endpoints respondendo |
+| Fase 3 deixa a aplicação funcionando           | N/A      | 3/3 projetos     | `run_e2e.py`: boot + endpoints respondendo |
 | Catálogo de anti-patterns                      | 0        | ≥ 8 (entrega 26) | Contagem em `02-antipattern-catalog.md`    |
 | Playbook de transformações                     | 0        | ≥ 8 (entrega 12) | Contagem em `05-refactor-playbook.md`      |
 
@@ -251,7 +252,7 @@ flowchart TD
 | **MVC**               | Arquitetura-alvo: Models (dados), Views/Routes (HTTP), Controllers (fluxo) + Services, Config, Error handling. |
 | **Fase 1/2/3**        | Análise / Auditoria (com confirmação) / Refatoração (com validação).                                           |
 | **Fixture / insumo**  | Projeto-amostra pristino em `tests-e2e/inputs/` (o "antes").                                                   |
-| **Harness**           | `run-e2e.sh` — recria outputs, instala a skill e valida boot + endpoints.                                      |
+| **Harness**           | `run_e2e.py` — recria outputs, instala a skill e valida boot + endpoints.                                      |
 | **provides/consumes** | O que uma feature entrega / consome; base do grafo de dependências.                                            |
 | **APIs deprecated**   | Uso de APIs obsoletas/removidas (ex.: `Query.get()` na SQLAlchemy 2.x).                                        |
 
@@ -262,5 +263,6 @@ flowchart TD
 - [Análise Manual dos 3 projetos](ANALISE-MANUAL.md)
 - [Specs por feature (F01–F10)](specs/)
 - [README do produto](../README.md)
+- [Postura de segurança da skill (auditoria OWASP AST Top 10)](../skill/refactor-arch/SECURITY.md)
 
 ---

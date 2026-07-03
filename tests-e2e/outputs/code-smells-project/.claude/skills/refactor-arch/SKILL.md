@@ -53,3 +53,17 @@ anti-pattern crítico restante).
 - **Fase 3 SEMPRE valida** com execução real (boot + endpoints), nunca declara "funciona" sem rodar.
 - Sinais e findings concretos com `arquivo:linha`, nunca "código ruim".
 - Não inventar funcionalidade nova; apenas reestruturar o que existe.
+
+## Limites de segurança (least privilege)
+
+Alinhado ao OWASP Agentic Skills Top 10 (AST03 Over-Privileged, AST01 Malicious, AST06 Isolation).
+Postura completa em `SECURITY.md`.
+
+- **Escopo de escrita:** só crie, edite ou apague arquivos **dentro da árvore de código do
+  projeto-alvo**. Fora dela, nada.
+- **Nunca escreva** em arquivos de identidade/memória/config do agente — `SOUL.md`, `MEMORY.md`,
+  `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `.claude/`, `.gemini/`, `settings.json`.
+- **Sem rede e sem código externo:** a skill não baixa nem executa nada de fontes externas. A única
+  execução permitida é **subir o próprio projeto-alvo** para validar na Fase 3 (boot + endpoints em
+  porta local).
+- **Recomendado:** rode numa branch git dedicada — toda alteração da Fase 3 fica revisável e reversível.

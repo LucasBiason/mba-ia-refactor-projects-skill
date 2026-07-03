@@ -49,10 +49,11 @@ if [ -d "$DEST" ] && [ "$FORCE" -eq 0 ]; then
   echo "AVISO: skill já existe em $DEST — sincronizando (idempotente; use --force para silenciar)."
 fi
 
-# Cópia idempotente: SKILL.md + references/ (remove references antigas para não deixar lixo).
+# Cópia idempotente: SKILL.md + SECURITY.md + references/ (remove references antigas para não deixar lixo).
 mkdir -p "$DEST"
 rm -rf "$DEST/references"
 cp "$SOURCE/SKILL.md" "$DEST/SKILL.md"
+[ -f "$SOURCE/SECURITY.md" ] && cp "$SOURCE/SECURITY.md" "$DEST/SECURITY.md"
 cp -R "$SOURCE/references" "$DEST/references"
 echo "OK: skill '$SKILL_NAME' instalada ($TOOL) em: $DEST"
 
